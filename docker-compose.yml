@@ -1,0 +1,22 @@
+version: "3"
+
+services:
+  sports:
+    container_name: app_sports_Fumo
+    build: .
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mongo_sports_Fumo
+    environment:
+      - MONGO_URI=mongodb://mongo_sports_Fumo:27017/sports
+      - RUN_SEED=true
+
+  mongo_sports_Fumo:
+    container_name: mongo_sports_Fumo
+    image: mongo:latest
+    volumes:
+      - ./data:/data/db
+    ports:
+      - "27017:27017"
+
